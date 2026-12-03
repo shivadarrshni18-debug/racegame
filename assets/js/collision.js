@@ -1,0 +1,3 @@
+import{pointAt}from'./track.js';import{getObstacles,getTargets}from'./obstacles.js';
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+export function checkCollisions(state,time){const player=pointAt(state.progress,state.lane);let impact=false;for(const item of getObstacles(state.level,time)){const obstacle=pointAt(item.p,item.lane);if(distance(player,obstacle)<24&&!state.hitIds.has(item.id)){state.hitIds.add(item.id);impact=true;state.impacts++;state.score=Math.max(0,state.score-100);state.speed*=.35;}}for(const target of getTargets()){if(!state.hitIds.has(target.id)&&distance(player,pointAt(target.p,target.lane))<27){state.hitIds.add(target.id);state.targets++;state.score+=500;}}return impact;}
