@@ -1,0 +1,2 @@
+export const LEVELS=[{title:'LEVEL 01',name:'THE WARM-UP',description:'Learn the racing line. Avoid the barriers and complete your lap.',objective:'Complete one clean lap.',target:1,mode:'FORWARD MODE',hard:false},{title:'LEVEL 02',name:'REVERSE LAP',description:'Drive the circuit backwards. Collect both signal targets and avoid moving hazards.',objective:'Complete a reverse lap and collect 2 targets.',target:2,mode:'REVERSE MODE',hard:true}];
+export function isLevelComplete(state){return state.progress>=.985&&state.elapsed>5000&&(state.level===0||state.targets>=2);}
