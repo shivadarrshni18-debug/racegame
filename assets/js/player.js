@@ -1,0 +1,3 @@
+import{PHYSICS}from'./config.js';import{active}from'./input.js';
+export function updatePlayer(state,dt){const throttle=active(state,'accelerate'),brake=active(state,'brake');if(throttle)state.speed=Math.min(PHYSICS.maxSpeed,state.speed+PHYSICS.acceleration*dt);else if(brake)state.speed=Math.max(0,state.speed-PHYSICS.braking*dt);else state.speed=Math.max(0,state.speed-PHYSICS.friction*dt);const left=active(state,'left'),right=active(state,'right');state.steer=(right?1:0)-(left?1:0);const reverse=state.level===1?-1:1;state.lane=Math.max(-42,Math.min(42,state.lane+state.steer*PHYSICS.steer*dt*(.25+state.speed)));state.progress=(state.progress+state.speed*dt*.000035*reverse+1)%1;}
+export function getGear(state){return state.level===1?'R':'D';}
