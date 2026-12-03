@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="Reverse Lap — a precision 2D racing challenge.">
+  <title>REVERSE LAP — Racing Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/reset.css">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/game.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Reverse Lap home"><span class="brand-mark">R</span><span>REVERSE<span class="brand-blue">LAP</span></span></a>
+      <div class="topbar-meta"><span class="live-dot"></span> ARCADE SERIES <span class="meta-divider">/</span> G0568</div>
+      <button class="icon-button" id="sound-toggle" type="button" aria-label="Toggle sound">♫ <span> SOUND</span></button>
+    </header>
+
+    <section class="hero" id="home-screen">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE PRECISION RACING CHALLENGE</p>
+        <h1>REVERSE<span>LAP</span><i>.</i></h1>
+        <p class="hero-description">Every turn is a decision. Every second counts.<br>Master the track — even when the road runs backwards.</p>
+        <div class="hero-actions"><button class="primary-button" id="start-button">START ENGINE <span>↗</span></button><span class="edition">SEASON 01 <b>•</b> TWO LEVELS</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-glow"></div><div class="track-art"><div class="track-inner"></div><div class="art-car">R</div><span class="art-label label-top">01 / FORWARD</span><span class="art-label label-bottom">02 / REVERSE</span></div><div class="art-cross cross-a"></div><div class="art-cross cross-b"></div></div>
+      <div class="hero-footer"><span>01 — CONTROL</span><span>02 — PRECISION</span><span>03 — FINISH</span></div>
+    </section>
+
+    <section class="game-layout hidden" id="game-screen">
+      <aside class="game-sidebar">
+        <p class="eyebrow"><span class="eyebrow-line"></span> RACE CONTROL</p>
+        <h2 id="level-title">LEVEL 01</h2>
+        <p class="level-name" id="level-name">THE WARM-UP</p>
+        <p class="level-description" id="level-description">Learn the racing line. Avoid the barriers and complete your lap.</p>
+        <div class="objective-card"><span class="card-label">MISSION OBJECTIVE</span><strong id="objective-text">Complete one clean lap.</strong><div class="objective-progress"><span id="objective-progress"></span></div><small id="objective-count">0 / 1 LAP</small></div>
+        <div class="stats-grid"><div><span>TIME</span><strong id="time-value">00:00</strong></div><div><span>SCORE</span><strong id="score-value">0000</strong></div><div><span>IMPACT</span><strong id="impact-value">0</strong></div><div><span>GEAR</span><strong id="gear-value">D</strong></div></div>
+        <button class="secondary-button" id="pause-button">Ⅱ &nbsp; PAUSE RACE</button>
+        <button class="text-button" id="exit-button">← BACK TO GARAGE</button>
+      </aside>
+      <div class="race-area">
+        <div class="canvas-topline"><span><i class="live-dot"></i> LIVE TRACK</span><span id="track-status">FORWARD MODE</span></div>
+        <div class="canvas-wrap"><canvas id="race-canvas" width="900" height="600" aria-label="Top-down racing game"></canvas><div class="canvas-overlay" id="countdown-overlay"><strong id="countdown-number">3</strong><span>GET READY</span></div><div class="pause-overlay hidden" id="pause-overlay"><strong>RACE PAUSED</strong><span>Take a breath. The track will wait.</span><button class="primary-button" id="resume-button">RESUME RACE</button></div><div class="result-overlay hidden" id="result-overlay"><p class="eyebrow">MISSION COMPLETE</p><strong id="result-title">LAP CLEARED</strong><span id="result-copy">Excellent driving.</span><button class="primary-button" id="next-button">CONTINUE <span>↗</span></button></div></div>
+        <div class="race-controls"><div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>KEYBOARD</span></div><div class="control-hint"><span class="touch-indicator">◉</span><span>TOUCH CONTROLS ENABLED</span></div><div class="speed-readout"><strong id="speed-value">000</strong><span>KM/H</span></div></div>
+        <div class="touch-controls" id="touch-controls"><button data-control="left" aria-label="Steer left">←</button><div><button data-control="brake" aria-label="Brake">▼</button><button data-control="accelerate" aria-label="Accelerate">▲</button></div><button data-control="right" aria-label="Steer right">→</button></div>
+      </div>
+    </section>
+
+    <section class="garage hidden" id="level-screen"><div><p class="eyebrow"><span class="eyebrow-line"></span> SELECT YOUR CHALLENGE</p><h2>THE TRACK<br>IS YOURS.</h2><p>Two stages. One driver. No room for hesitation.</p></div><div class="level-cards"><button class="level-card active" data-level="0"><span class="level-number">01</span><span class="level-tag">STANDARD DRIVE</span><strong>THE WARM-UP</strong><small>Static barriers · Learn the racing line</small><span class="card-arrow">↗</span></button><button class="level-card" data-level="1"><span class="level-number">02</span><span class="level-tag">HARD • REVERSE MODE</span><strong>REVERSE LAP</strong><small>Dual targets · Moving hazards</small><span class="card-arrow">↗</span></button></div><button class="primary-button" id="launch-level">ENTER THE TRACK <span>↗</span></button></section>
+
+    <footer class="site-footer"><span>G0568 : REVERSE LAP</span><span>BUILT FOR THE BOLD <b>•</b> PLAY ANYWHERE</span><span>© 2026</span></footer>
+  </main>
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>
