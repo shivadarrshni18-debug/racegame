@@ -1,0 +1,2 @@
+export function getObstacles(level,time){const base=[{id:'b1',p:.13,lane:-34,type:'barrier'},{id:'b2',p:.32,lane:35,type:'barrier'},{id:'b3',p:.58,lane:-28,type:'barrier'},{id:'b4',p:.79,lane:32,type:'barrier'}];if(level===0)return base;return[...base,{id:'h1',p:.22+Math.sin(time*.001)*.035,lane:18,type:'hazard'},{id:'h2',p:.68+Math.cos(time*.0012)*.04,lane:-15,type:'hazard'}];}
+export function getTargets(){return[{id:'t1',p:.38,lane:-28},{id:'t2',p:.83,lane:28}];}
